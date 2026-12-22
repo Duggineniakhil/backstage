@@ -1,0 +1,295 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-display: var(--font-jakarta), system-ui, sans-serif;
+  --font-sans: var(--font-jakarta), system-ui, sans-serif;
+
+  --color-orange: #ff5200;
+  --color-ember: #e24700;
+  --color-peel: #fff1e8;
+  --color-roast: #13151d;
+  --color-ink: #1c1f2a;
+  --color-mute: #686b78;
+  --color-oat: #f1f1f6;
+  --color-line: #e2e3ea;
+  --color-marigold: #ffc93c;
+  --color-veg: #0a8a4b;
+  --color-nonveg: #a63a1f;
+  --color-leaf: #e6f4ec;
+
+  --radius-ctl: 12px;
+  --radius-card: 18px;
+  --radius-panel: 24px;
+
+  --shadow-lift: 0 20px 44px -20px rgb(19 21 29 / 0.38);
+  --shadow-pop: 0 1px 2px rgb(19 21 29 / 0.06), 0 12px 28px -16px rgb(19 21 29 / 0.28);
+}
+
+html {
+  color-scheme: light;
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #fff;
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--color-orange);
+  color: #fff;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-orange);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Display type: Plus Jakarta Sans at its heaviest, tracked tight. */
+.display {
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1.02;
+}
+.heading {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.12;
+}
+
+@layer components {
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    padding: 0 1.15rem;
+    border-radius: var(--radius-ctl);
+    font-weight: 700;
+    font-size: 0.95rem;
+    line-height: 1;
+    white-space: nowrap;
+    transition: background-color 0.15s, transform 0.1s, box-shadow 0.15s, border-color 0.15s;
+    cursor: pointer;
+  }
+  .btn:active {
+    transform: translateY(1px);
+  }
+  .btn:disabled,
+  .btn[aria-disabled="true"] {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+  .btn-primary {
+    background: var(--color-orange);
+    color: #fff;
+  }
+  .btn-primary:hover:not(:disabled) {
+    background: var(--color-ember);
+  }
+  .btn-dark {
+    background: var(--color-ink);
+    color: #fff;
+  }
+  .btn-dark:hover:not(:disabled) {
+    background: var(--color-roast);
+  }
+  .btn-line {
+    background: #fff;
+    color: var(--color-ink);
+    border: 1px solid #c9cbd6;
+  }
+  .btn-line:hover:not(:disabled) {
+    border-color: var(--color-ink);
+  }
+  .btn-sm {
+    min-height: 2.1rem;
+    padding: 0 0.8rem;
+    font-size: 0.85rem;
+    border-radius: 11px;
+  }
+  .btn-lg {
+    min-height: 3.4rem;
+    padding: 0 1.6rem;
+    font-size: 1.05rem;
+    border-radius: 18px;
+  }
+
+  .field {
+    width: 100%;
+    min-height: 2.9rem;
+    padding: 0.6rem 0.9rem;
+    border-radius: var(--radius-ctl);
+    border: 1px solid var(--color-line);
+    background: #fff;
+    font-size: 1rem;
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+  .field:focus {
+    outline: none;
+    border-color: var(--color-orange);
+    box-shadow: 0 0 0 4px var(--color-peel);
+  }
+  .label {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 0.35rem;
+    color: var(--color-ink);
+  }
+
+  .card {
+    background: #fff;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-card);
+  }
+  .well {
+    background: var(--color-oat);
+    border-radius: var(--radius-card);
+  }
+
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.3rem 0.7rem;
+    border-radius: 999px;
+    background: var(--color-oat);
+    font-size: 0.85rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+}
+
+/* The pass: a ticket stub with a punched lanyard slot and a torn-off perforation. */
+.pass {
+  position: relative;
+  background: #fff;
+  border-radius: 20px;
+  box-shadow: var(--shadow-lift);
+}
+.pass-slot {
+  width: 64px;
+  height: 12px;
+  border-radius: 999px;
+  background: var(--color-roast);
+  opacity: 0.85;
+  margin: 0 auto;
+}
+.pass-tear {
+  position: relative;
+  height: 0;
+  border-top: 2px dashed var(--color-line);
+  margin: 0 18px;
+}
+.pass-tear::before,
+.pass-tear::after {
+  content: "";
+  position: absolute;
+  top: -13px;
+  width: 26px;
+  height: 26px;
+  border-radius: 999px;
+  background: var(--pass-bg, var(--color-oat));
+}
+.pass-tear::before {
+  left: -31px;
+}
+.pass-tear::after {
+  right: -31px;
+}
+
+/* Small status label for sample or preview content. */
+.tape {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  background: var(--color-marigold);
+  color: var(--color-ink);
+  font-weight: 700;
+  font-size: 0.8rem;
+  padding: 0.3rem 0.75rem;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes feed-in {
+  from {
+    opacity: 0;
+    transform: translateX(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes pulse-dot {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.6);
+    opacity: 0.4;
+  }
+}
+.rise {
+  animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.feed-in {
+  animation: feed-in 0.25s ease-out both;
+}
+.live-dot {
+  animation: pulse-dot 1.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rise,
+  .feed-in,
+  .live-dot {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #fff;
+  }
+  .print-flat {
+    box-shadow: none !important;
+    border: 1px solid #999 !important;
+  }
+}
+
+/* Feeds that scroll themselves: keep the track out of sight. */
+.quiet-scroll {
+  scrollbar-width: none;
+}
+.quiet-scroll::-webkit-scrollbar {
+  display: none;
+}
